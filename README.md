@@ -62,3 +62,52 @@ A partir de los datos que el usuario ingresa en el menú interactivo (`P`, `L`, 
   - *Frente a la idea inicial de la viga:* el planteamiento base se centraba en calcular la deflexión (`delta_max = (P * L^3) / (48 * E * I)`) y la inercia (`I = (b * h^3) / 12`). A eso se le sumó calcular el esfuerzo por flexión (`sigma = (M_max * c) / I` con `M_max = (P * L) / 4` y `c = h / 2`) y la masa de la viga (`m = rho * b * h * L`), revisar los tres límites a la vez (`delta_adm`, `sigma_adm` y `masa_max`), frenar si se supera la masa máxima y comparar escenarios guardados
   - *Frente a la versión anterior en GitHub:* la nueva versión (`Proyecto viga`) incorpora varios cambios: `calcular_masa` ahora devuelve `0.0` si `b`, `h`, `L` o `rho` son menores o iguales a cero; `leer_numero_rango` y `leer_entero_rango` limpian y validan el formato de entrada (comas, signos, decimales y notación científica `e`/`E`) antes de convertir y muestran mensajes más claros; `simular_viga` informa cuando se detiene por superar `masa_max`, avisa si no se completa ningún paso y devuelve una tupla con 8 valores (`pasos_ejecutados`, `mejor_h`, `mejor_delta`, `hay_apta`, `delta_min`, `delta_max`, `delta_final` y `paso_parada`); `mostrar_secuencia_alturas` añade encabezado y unidad `"m"`; se agrega la función `comparar_dos_escenarios`; el menú pasa de `5` a `6` opciones (con referencias rápidas de acero y aluminio en la opción `1`, resumen completo y guardado de escenarios en la opción `4`, comparación de los dos últimos escenarios en la opción `5` y salida en la opción `6`); y `probar()` consolida `6` casos de prueba con su conteo total
 - **Uso de herramientas de IA:** se usó apoyo de IA para ordenar la redacción del `README.md` y revisar ejemplos de prueba y salidas; todo el código fue probado y validado por el equipo
+
+## Cómo ejecutar el programa 
+1. Abre `Proyecto viga.ipynb` en **Jupyter Notebook**, **Google Colab** o **Visual Studio 
+Code** usando **Python 3** (entorno del cuaderno: Python `3.12.10`, solo biblioteca 
+estándar). 
+2. Ten a la mano los datos del caso que quieras probar en unidades del **Sistema 
+Internacional (SI)** para escribirlos en la opción `1` (carga `P`, longitud `L`, módulo `E`, 
+densidad `rho`, esfuerzo máximo admisible `sigma_adm`, base `b`, altura inicial `h0`, 
+incremento `dh`, masa máxima `masa_max` y `max_pasos`). 
+3. Ejecuta las celdas en orden de arriba hacia abajo; puedes correr `probar()` para verificar 
+que las 6 pruebas pasen sin error. 
+4. Ejecuta la celda de `ejecutar_programa()` y elige una opción del menú (`[1-6]`): 
+  - `1`: Ingresar los datos de la viga (`P`, `L`, `E`, `rho`, `sigma_adm`, `b`, `h0`, `dh`, 
+`masa_max`, `max_pasos`). 
+  - `2`: Simular la viga paso a paso. 
+  - `3`: Ver la secuencia de alturas cada `cada_n` pasos. 
+  - `4`: Ver el resumen de la simulación y guardar el escenario. 
+  - `5`: Comparar los dos últimos escenarios guardados. 
+  - `6`: Salir del programa. 
+ 
+## Ejemplo de salida 
+ 
+### Suite de pruebas (`probar()`) 
+Caso 1 (Inercia): OK   
+Caso 2 (Deflexion): OK   
+Caso 3 (Esfuerzo): OK   
+Caso 4 (Masa): OK   
+Caso 5 (Estado optimo): OK   
+Caso 6 (Alerta deflexion): OK   
+Total pruebas OK: 6 de 6 
+ 
+### Simulación paso a paso (`simular_viga`) 
+ 
+Valores de entrada: - P = 10000.0 N (carga puntual central) - L = 4.0 m (longitud) - E = 200e9 Pa (módulo de elasticidad) - rho = 7850.0 kg/m³ (densidad) - sigma_adm = 250e6 Pa (esfuerzo admisible) - b = 0.15 m (base) - h0 = 0.10 m (altura inicial) - dh = 0.05 m (incremento de altura) - masa_max = 5000.0 kg (masa máxima) - max_pasos = 2 (máximo de pasos) 
+ 
+Valores de salida: --- RESULTADOS DE LA SIMULACION PASO A PASO ---   
+Deflexion admisible (L/360): 0.011111111111111112 m | Esfuerzo admisible: 250000000.0 Pa 
+| Masa max: 5000.0 kg   
+Paso: 1 | h: 0.1 m | delta: 0.005333333333333331 m | sigma: 39999999.999999985 Pa | 
+masa: 471.0 kg | Apto: SI | OPTIMO: Cumple criterios   
+Paso: 2 | h: 0.15000000000000002 m | delta: 0.0015802469135802462 m | sigma: 
+17777777.777777772 Pa | masa: 706.5000000000001 kg | Apto: SI | OPTIMO: Cumple 
+criterios   
+ 
+Tupla devuelta por simular_viga:   
+pasos_ejecutados = 2, mejor_h = 0.15000000000000002, mejor_delta = 
+0.0015802469135802462, hay_apta = True, delta_min = 0.0015802469135802462, 
+delta_max = 0.005333333333333331, delta_final = 0.0015802469135802462, paso_parada 
+= 2
